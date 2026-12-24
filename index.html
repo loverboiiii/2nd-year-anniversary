@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Two Years of Us</title>
+<meta name="claude:search" content="A romantic anniversary love-letter website. Scroll through an opening screen, a personal letter, a surprise message and a live relationship counter, with optional music. Ivory, blush and champagne editorial design.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Figtree:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#fbf7ef;--cream:#f4ebdd;--blush:#e8c9c2;--champ:#b8976a;--ink:#3b2a2c;--wine:#7d4650;--serif:"Cormorant Garamond",Georgia,serif;--sans:Figtree,system-ui,sans-serif;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px);background:var(--ivory)}
+body{background:var(--ivory);color:var(--ink);font-family:var(--sans);font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,.serif{font-family:var(--serif);font-weight:400;line-height:1.12;text-wrap:balance}
+section{padding:110px 24px;text-align:center}
+.full{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hero{background:radial-gradient(ellipse at 50% 115%,var(--blush),transparent 62%),radial-gradient(circle at 85% 0,#efe0c4,transparent 45%),var(--ivory)}
+h1{font-size:clamp(4rem,15vw,10rem);letter-spacing:-.025em;max-width:8em}
+.sub{margin-top:28px;font-size:1.1rem;line-height:1.7;max-width:24em}
+.date{margin-top:36px;font:italic 1.45rem var(--serif);color:var(--wine);border-block:1px solid var(--champ);padding:10px 28px}
+.scroll{position:absolute;bottom:28px;width:1px;height:64px;overflow:hidden;background:#b8976a33}
+.scroll i{display:block;width:1px;height:28px;background:var(--wine)}
+h2{font-size:clamp(2.4rem,8vw,4rem)}
+.letterwrap{background:linear-gradient(var(--ivory),var(--cream) 12%,var(--cream) 88%,var(--ivory));padding-inline:14px}
+.paper{max-width:700px;margin:48px auto 0;background:#fffdf8;text-align:left;padding:clamp(36px,8vw,76px) clamp(22px,7vw,72px);border-radius:3px;box-shadow:0 2px 6px #5a3a2a0d,0 40px 80px -30px #5a3a2a33}
+.paper p{font:500 clamp(1.27rem,4.6vw,1.42rem)/1.75 var(--serif);margin-bottom:1.5em;overflow-wrap:anywhere}
+.paper p:last-child{margin:0;color:var(--wine)}
+button{font-family:var(--sans);cursor:pointer;border-radius:99px;border:1px solid var(--champ);color:var(--ink);background:#fffdf8}
+button:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.big{padding:18px 32px;font-size:1.05rem;background:var(--wine);border-color:var(--wine);color:#fffaf2;box-shadow:0 14px 30px -12px #7d4650aa}
+.surprise{min-height:70vh;display:flex;align-items:center;justify-content:center;perspective:900px}
+.reveal{max-width:15em;font:italic clamp(2rem,7vw,3.4rem)/1.35 var(--serif);color:var(--wine)}
+.counter{background:var(--cream)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);max-width:720px;margin:48px auto 28px}
+.nums div+div{border-left:1px solid #b8976a77}
+.nums b{display:block;font:400 clamp(3.8rem,17vw,8rem)/1 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+.note{font-size:.95rem;line-height:1.7}
+.end{background:radial-gradient(circle at 50% 105%,#dca9a4,#efd9cc 35%,var(--ivory) 72%)}
+.end h2{font-size:clamp(3.2rem,12vw,7rem);max-width:8em}
+.end p{margin-top:24px;font:italic 1.6rem var(--serif)}
+.song{margin-top:32px;color:var(--wine);text-underline-offset:4px}
+.halo{width:90px;height:56px;margin-top:48px}
+.music{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5;padding:12px 18px;box-shadow:0 8px 24px -10px #5a3a2a66}
+.toast{position:fixed;right:16px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:5;background:#fffdf8;padding:10px 14px;border-radius:12px;font-size:.85rem}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/framer-motion@11.11.17/dist/framer-motion.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+/* ========== EDIT HERE ========== */
+const CONFIG = {
+  anniversary: "2024-12-25",
+  music: "music.mp3",   // put your song next to this file
+  songLink: "https://www.youtube.com/results?search_query=Restless+Road+Growing+Old+With+You"
+};
+/* =============================== */
+
+const LETTER = `Happyyyyyy 2 yearrrrr anniversary nonaaaaaaa……….. I LOVVVVEEEEEEEE YOUUUUUUUUU SHOOOOOOO MUCHHHHHHH BABIEEEEEEE ❤️🫂
+
+I know I say this every single time, but seriously, HOW IS TIME GOING SO FASTTTT??? I mean, we were just 16-17 when we started dating. It genuinely feels like just 3-4 months ago that I met this cute, silly little girl who had absolutely no idea how to talk to a boy… or maybe you were just crushing on me way too hard 😏😉 And now, here we are, TWO WHOLE YEARS LATER, and somehow I'm even more in love with this girl than I was back then.
+
+These past two years, I think I can proudly say that I've seen almost every version of you (although I'm slightly scared about what other scary versions are yet to be unlocked 😭). The sad you, the mad you, the crazy you, the stupid you, the cutieee you, the crying-like-a-baby you, the hungry monster you, the frustrated you, and so many more. And honestly, I've fallen in love with every single one of them. But if I had to choose one, it would always be the loving and adoring you. The way you look into my eyes, all blushing and smiling, makes me feel like I have absolutely everything I could ever ask for right in front of me. It's such a small moment, but I wish I could freeze it and live in it forever. 🤭❤️
+
+Babie, there's something I really want to tell you and reassure you about, and I hope you never get tired of hearing it. YOU ARE MY ONE PRECIOUS THING, one of the most beautiful gifts God has ever given me, and I genuinely cannot imagine my life without you in it. I never want you to question your place in my life or wonder whether I'll leave. I WANT YOU TO KNOW THAT I'M HERE, AND I'M HERE TO STAY. I want to be the person standing right beside you through everything. I'll be the loudest one cheering for you in all your happy moments, the shoulder you can cry on during your sad ones, the person you can annoy endlessly, and the person you can always come back to when the world gets a little too much. I want to celebrate all your little victories, hold your hand through your difficult days and remind you how incredibly special you are, even on the days when you don't see it yourself. 🫂🫂
+
+And babie, I know we're still young and have SOOOOO MUCH of life left to experience. There are so many places we haven't been to, so many memories we haven't made, so many silly fights we're yet to have and so many beautiful moments waiting for us. I don't know exactly what the future holds, but I know one thing for sure: I want to experience it with you. I want to keep growing with you, learning about you, falling in love with new versions of you and choosing you over and over again.
+
+If someone had told that 16-17-year-old me that this cute little girl would become such a huge part of his life, I don't think he would've believed it. But I'm sooooo glad he met you. I'm so glad we happened. And if I could go back and relive these two years all over again, I'd still choose you, every single time.
+
+THANK YOU FOR BEING MY GIRL, MY BABIE, MY FAVOURITE PERSON AND MY HOME.
+
+I LOVEEEE YOUUUUUUUUU SOOOOOO MUCHHHHH NONAAAAAAA. HAPPY 2 YEARS TO USSSSSS. Here's to many, many more years of loving each other. MWAHHHHHHHHHHHHHHH 😘❤️🫂`;
+
+const {useState,useEffect,useRef}=React;
+const {motion,MotionConfig,AnimatePresence}=window.Motion;
+const html=htm.bind(React.createElement);
+const ease=[.22,1,.36,1];
+
+const Rise=({as="div",delay=0,children,...p})=>html`<${motion[as]} ...${p}
+  initial=${{opacity:0,y:22}} whileInView=${{opacity:1,y:0}}
+  viewport=${{once:true,amount:.15}} transition=${{duration:1.1,delay,ease}}>${children}<//>`;
+
+const parse=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const addMonths=(d,n)=>{const last=new Date(d.getFullYear(),d.getMonth()+n+1,0).getDate();
+  return new Date(d.getFullYear(),d.getMonth()+n,Math.min(d.getDate(),last))};
+
+function elapsed(start,now){
+  const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  let n=(today.getFullYear()-start.getFullYear())*12+today.getMonth()-start.getMonth();
+  if(addMonths(start,n)>today)n--;
+  const days=a=>Math.round((today-a)/864e5);
+  return {years:Math.floor(n/12),months:n%12,days:days(addMonths(start,n)),total:days(start)};
+}
+
+function Hero(){
+  const date=CONFIG.anniversary
+    ? parse(CONFIG.anniversary).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})
+    : "Our anniversary date";
+  const item=(d)=>({initial:{opacity:0,y:30,filter:"blur(8px)"},animate:{opacity:1,y:0,filter:"blur(0px)"},transition:{duration:1.6,delay:d,ease}});
+  return html`<section className="full hero">
+    <${motion.h1} ...${item(.2)}>Two Years of Us.<//>
+    <${motion.p} className="sub" ...${item(.9)}>730 days, countless memories, and still my favourite person.<//>
+    <${motion.p} className="date" ...${item(1.5)}>${date}<//>
+    <a className="scroll" href="#letter" aria-label="Scroll to the letter"><${motion.i}
+      animate=${{y:[-28,64]}} transition=${{duration:2.2,repeat:Infinity,ease:"easeInOut"}}/></a>
+  </section>`;
+}
+
+const Letter=()=>html`<section id="letter" className="letterwrap">
+  <${Rise} as="h2">To my favourite girl, Nona ❤️<//>
+  <article className="paper">${LETTER.split("\n\n").map((t,i)=>html`<${Rise} as="p" key=${i}>${t}<//>`)}</article>
+</section>`;
+
+function Surprise(){
+  const [open,setOpen]=useState(false);
+  return html`<section className="surprise" aria-live="polite">
+    <${AnimatePresence} mode="wait">
+    ${open
+      ? html`<${motion.p} key="msg" className="reveal" initial=${{opacity:0,rotateX:-35,scale:.92,filter:"blur(12px)"}}
+          animate=${{opacity:1,rotateX:0,scale:1,filter:"blur(0px)"}} transition=${{duration:1.8,ease}}>
+          “If I had to choose all over again, in every lifetime, in every universe, I'd still find my way to you.”<//>`
+      : html`<${motion.button} key="btn" className="big" onClick=${()=>setOpen(true)} whileTap=${{scale:.96}}
+          exit=${{opacity:0,scale:1.15}}>A little surprise for you ❤️<//>`}
+    <//>
+  </section>`;
+}
+
+function Count({to}){
+  const ref=useRef(), seen=window.Motion.useInView(ref,{once:true});
+  const [v,setV]=useState(0);
+  useEffect(()=>{ if(!seen)return;
+    const c=window.Motion.animate(0,to,{duration:1.8,ease,onUpdate:x=>setV(Math.round(x))});
+    return ()=>c.stop(); },[seen,to]);
+  return html`<b ref=${ref}>${v}</b>`;
+}
+
+function Counter(){
+  const [now,setNow]=useState(new Date());
+  useEffect(()=>{const t=setInterval(()=>setNow(new Date()),1000);return ()=>clearInterval(t)},[]);
+  const set=!!CONFIG.anniversary;
+  // Until a date is added, preview exactly two years.
+  const start=set?parse(CONFIG.anniversary):addMonths(now,-24);
+  const e=elapsed(start,now);
+  return html`<section className="counter">
+    <${Rise} as="h2">Us, so far<//>
+    <div className="nums">${["years","months","days"].map(k=>html`<div key=${k}><${Count} to=${e[k]}/>${k}</div>`)}</div>
+    <p className="note">${set?`${e.total} days of choosing you, and today's still counting.`:"Preview numbers. The live count starts once our date is added."}</p>
+  </section>`;
+}
+
+const End=()=>html`<section className="full end">
+  <${Rise} as="h2">Here's to us, Nona.<//>
+  <${Rise} as="p" delay=${.5}>Two years down. A lifetime to go.<//>
+  <${Rise} as="p" delay=${1}>I love you, always and forever. ❤️<//>
+  <a className="song" href=${CONFIG.songLink} target="_blank" rel="noopener">Our song: Growing Old With You, Restless Road</a>
+  <svg className="halo" viewBox="0 0 90 56" fill="none" stroke="#7d4650" strokeWidth="1" aria-hidden="true">
+    ${[34,56].map((x,i)=>html`<${motion.circle} key=${x} cx=${x} cy="28" r="22" initial=${{pathLength:0}}
+      whileInView=${{pathLength:1}} viewport=${{once:true}} transition=${{duration:2.4,delay:1.4+i*.7}}/>`)}
+  </svg>
+</section>`;
+
+function Music(){
+  const audio=useRef();
+  const [on,setOn]=useState(false),[err,setErr]=useState(false);
+  const toggle=()=>{const a=audio.current;
+    if(on)a.pause(); else a.play().then(()=>setErr(false)).catch(()=>setErr(true));};
+  return html`<div>
+    <audio ref=${audio} src=${CONFIG.music} loop preload="none" onPlay=${()=>setOn(true)} onPause=${()=>setOn(false)}/>
+    ${err&&html`<p className="toast" role="status"><a href=${CONFIG.songLink} target="_blank" rel="noopener">Listen to our song on YouTube</a></p>`}
+    <button className="music" onClick=${toggle} aria-pressed=${on}>${on?"❚❚ Pause music":"▶ Play music"}</button>
+  </div>`;
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(html`
+  <${MotionConfig} reducedMotion="user"><main><${Hero}/><${Letter}/><${Surprise}/><${Counter}/><${End}/></main><${Music}/><//>`);
+</script>
+</body>
+</html>
